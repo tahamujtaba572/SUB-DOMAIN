@@ -58,7 +58,7 @@ textarea:focus{border-color:#fbbf24}
 .error{color:#f87171;font-size:.9rem;margin-top:10px;padding:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:10px}
 .success-icon{font-size:3.5rem;margin-bottom:12px;display:block}
 
-/* SPLASH */
+/* RULES */
 .rules-box{background:rgba(251,191,36,.08);border:2px solid rgba(251,191,36,.35);border-radius:18px;padding:22px;margin:24px 0;text-align:left}
 .rules-box h3{color:#fbbf24;margin-bottom:14px;font-size:1.05rem;text-align:center}
 .rules-box ul{list-style:none}
@@ -66,25 +66,23 @@ textarea:focus{border-color:#fbbf24}
 .rules-box li:last-child{border-bottom:none}
 .rules-box li::before{content:'⚠️ ';margin-right:6px}
 
-/* WARNING SCREEN */
+/* WARNING */
 .warn-big{font-size:6rem;text-align:center;margin-bottom:10px;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.warn-title{font-size:2.8rem;color:#fbbf24;text-align:center;margin-bottom:20px;font-weight:800}
+.warn-title{font-size:2.8rem;color:#fbbf24;text-align:center;margin-bottom:20px;font-weight:800;letter-spacing:1px}
 .warn-card{background:rgba(251,191,36,.1);border:2px solid #fbbf24;border-radius:18px;padding:26px;margin:20px 0}
 .warn-card p{color:#fde68a;font-size:1.05rem;line-height:1.7;margin-bottom:12px}
 .warn-card strong{color:#f87171;font-weight:800}
-.warn-card .urdu{font-size:1.25rem;color:#fbbf24;font-weight:700;text-align:center;direction:rtl;margin:14px 0}
 
-/* BLOCKED SCREEN */
+/* BLOCKED */
 .block-big{font-size:6rem;text-align:center;margin-bottom:10px;animation:shake 0.8s infinite}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .block-title{font-size:3rem;color:#f87171;text-align:center;margin-bottom:20px;font-weight:900;letter-spacing:2px}
 .block-card{background:rgba(248,113,113,.1);border:2px solid #f87171;border-radius:18px;padding:26px;margin:20px 0;text-align:center}
 .block-card p{color:#fca5a5;font-size:1.1rem;line-height:1.8;margin-bottom:12px}
-.block-card .urdu{font-size:1.3rem;color:#f87171;font-weight:700;direction:rtl;margin:14px 0;line-height:2}
 .lock-note{color:#71717a;font-size:.8rem;margin-top:24px;text-align:center}
 
-/* VOICE INDICATOR */
+/* VOICE */
 .voice-indicator{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);border-radius:20px;font-size:.85rem;color:#22d3ee;margin-top:16px}
 .voice-dot{width:10px;height:10px;background:#22d3ee;border-radius:50%;animation:pulse 1s infinite}
 </style>
@@ -99,19 +97,19 @@ textarea:focus{border-color:#fbbf24}
     <p class="credit">Created by <a href="https://itaha.duckdns.org" target="_blank">TAHA MUJTABA</a></p>
 
     <div class="rules-box">
-      <h3>🎧 Test Rules — Sunne Ke Liye Enter Karein</h3>
+      <h3>🎧 Test Rules — Click Enter to Hear Them</h3>
       <ul>
-        <li>Aik dfa test mein aa jayein tou jab tak test khatam nahi hota, bahir nahi aa sakte.</li>
-        <li>Agar tab open ki ya cheating ki koshish ki → <b>1st warning</b> + test restart.</li>
-        <li>Dobara tab change kiya → <b style="color:#f87171">PERMANENT BLOCK</b> + test cancel.</li>
-        <li>Test ke doran refresh / naya tab open karna bhi cheating hai.</li>
+        <li>Once you enter a test, you cannot leave until the test is finished.</li>
+        <li>If you switch tabs or try to cheat → <b>1st Warning</b> + test restarts with new questions.</li>
+        <li>Second tab switch → <b style="color:#f87171">PERMANENT BLOCK</b> + test cancelled.</li>
+        <li>Refreshing or opening a new tab during a test also counts as cheating.</li>
       </ul>
     </div>
 
-    <button class="btn btn-primary" onclick="enterPortal()">🔊 Enter Portal — Rules Sunne Ke Baad</button>
+    <button class="btn btn-primary" onclick="enterPortal()">🔊 Enter Portal — Hear the Rules</button>
     <div style="text-align:center;margin-top:14px">
       <div class="voice-indicator" id="voiceStatus" style="display:none">
-        <span class="voice-dot"></span> Voice chal rahi hai...
+        <span class="voice-dot"></span> Voice is playing...
       </div>
     </div>
   </div>
@@ -136,9 +134,9 @@ textarea:focus{border-color:#fbbf24}
     <div class="rules-box" style="margin-top:30px">
       <h3>⚠️ Anti-Cheat Active</h3>
       <ul>
-        <li>Test ke doran tab change nahi kar sakte.</li>
-        <li>Refresh / naya tab = instant block.</li>
-        <li>1st warning → 2nd time = BLOCK.</li>
+        <li>Tab switching is not allowed during a test.</li>
+        <li>Refresh or new tab = instant block.</li>
+        <li>1st warning → 2nd time = PERMANENT BLOCK.</li>
       </ul>
     </div>
   </div>
@@ -192,10 +190,10 @@ textarea:focus{border-color:#fbbf24}
     <div class="warn-big">⚠️</div>
     <h1 class="warn-title">WARNING!</h1>
     <div class="warn-card">
-      <p class="urdu">آپ نے ٹیب تبدیل کیا — یہ آپ کی <strong>پہلی اور آخری وارننگ</strong> ہے</p>
-      <p><b>Agar apne tab change ki tou apko block ker diya jaye ga. Be careful!</b></p>
-      <p>Yeh aap ki <strong>first warning</strong> hai. Ab test <b>naye questions</b> ke saath restart ho raha hai.</p>
-      <p>⚠️ <strong>DOBARA TAB CHANGE KIYA TOU PERMANENT BLOCK!</strong></p>
+      <p><b>You switched to another tab. This is your FIRST and ONLY warning.</b></p>
+      <p>If you switch tabs again, you will be <strong>PERMANENTLY BLOCKED</strong> and your test will be cancelled.</p>
+      <p>Your test is now restarting with a fresh set of questions.</p>
+      <p style="color:#f87171;font-weight:700">⚠️ DO NOT switch tabs again. Be careful!</p>
     </div>
     <button class="btn btn-primary" onclick="restartCurrentTest()">✅ I Understand — Restart Test</button>
   </div>
@@ -205,12 +203,11 @@ textarea:focus{border-color:#fbbf24}
     <div class="block-big">🚫</div>
     <h1 class="block-title">YOU ARE BLOCKED</h1>
     <div class="block-card">
-      <p class="urdu">آپ کو مستقل بلاک کر دیا گیا ہے</p>
       <p><b id="blockReason">Cheating attempt detected. You have been permanently blocked.</b></p>
       <p style="margin-top:14px;color:#94a3b8;font-size:.95rem">
-        Aap ne test ke doran tab change kiya / refresh kiya / naya tab open kiya.<br>
-        Yeh ITAHA Test Portal ke strict rules ke khilaf hai.<br>
-        Ab aap yahan se koi bhi test nahi de sakte.
+        You switched tabs, refreshed, or opened a new tab during a test.<br>
+        This violates the strict rules of the ITAHA Test Portal.<br>
+        You can no longer take any test from this device.
       </p>
     </div>
     <p class="lock-note">This block is stored on your device. Clear browser data to reset.</p>
@@ -343,7 +340,7 @@ const KEY_PROGRESS  = 'ita_test_in_progress';
 const KEY_VIOLATIONS= 'ita_violations';
 
 /* ================================================================
-   VOICE (Urdu TTS with fallback)
+   VOICE — English TTS
    ================================================================ */
 let voicesReady = false;
 function loadVoices(){
@@ -354,32 +351,26 @@ loadVoices();
 setTimeout(loadVoices, 400);
 setTimeout(loadVoices, 1200);
 
-function speakUrdu(urduText, romanText, retries){
+function speak(text, retries){
   retries = retries || 0;
   try {
     if (!voicesReady && retries < 12) {
       loadVoices();
-      setTimeout(() => speakUrdu(urduText, romanText, retries+1), 200);
+      setTimeout(() => speak(text, retries+1), 200);
       return;
     }
     speechSynthesis.cancel();
     const voices = speechSynthesis.getVoices() || [];
-    const urduVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ur'));
+    const englishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
     const u = new SpeechSynthesisUtterance();
-    u.rate = 0.88;
-    u.pitch = 1.05;
+    u.text = text;
+    u.lang = 'en-US';
+    u.rate = 0.92;
+    u.pitch = 1.0;
     u.volume = 1;
-    if (urduVoice) {
-      u.text = urduText;
-      u.voice = urduVoice;
-      u.lang = 'ur-PK';
-    } else {
-      u.text = romanText;
-      u.lang = 'en-US';
-      u.rate = 0.85;
-    }
+    if (englishVoice) u.voice = englishVoice;
     const vs = document.getElementById('voiceStatus');
-    if (vs) { vs.style.display = 'inline-flex'; }
+    if (vs) vs.style.display = 'inline-flex';
     u.onend = () => { if (vs) vs.style.display = 'none'; };
     u.onerror = () => { if (vs) vs.style.display = 'none'; };
     speechSynthesis.speak(u);
@@ -388,20 +379,16 @@ function speakUrdu(urduText, romanText, retries){
   }
 }
 
-const VOICE_RULES_URDU = "ٹیسٹ کے رولز: ایک بار ٹیسٹ شروع ہو جائے تو جب تک ٹیسٹ ختم نہیں ہوتا آپ باہر نہیں جا سکتے۔ اگر آپ نے ٹیب تبدیل کی یا چیٹنگ کی کوشش کی تو پہلی بار وارننگ ملے گی اور ٹیسٹ دوبارہ شروع ہو گا۔ دوسری بار آپ کو مستقل بلاک کر دیا جائے گا۔";
-const VOICE_RULES_ROMAN = "Test ke rules: Aik baar test shuru ho jaye tou jab tak test khatam nahi hota, aap bahir nahi ja sakte. Agar aap ne tab change ki ya cheating ki koshish ki tou pehli baar warning mile gi aur test dobara shuru ho ga. Doosri baar aap ko mustaqil block ker diya jaye ga.";
+const VOICE_RULES = "Test rules. Once you enter a test, you cannot leave until the test is finished. If you switch tabs or try to cheat, you will receive a first warning and your test will restart with new questions. If you switch tabs again, you will be permanently blocked and your test will be cancelled. Please be careful. Good luck!";
 
-const VOICE_WARN_URDU = "وارننگ! آپ نے ٹیب تبدیل کیا۔ اگر آپ نے دوبارہ ایسا کیا تو آپ کو مستقل بلاک کر دیا جائے گا۔ بی محتاط رہیں۔";
-const VOICE_WARN_ROMAN = "Warning! Aap ne tab change kiya. Agar aap ne dobara aisa kiya tou aap ko mustaqil block ker diya jaye ga. Be careful!";
+const VOICE_WARN = "Warning! You switched to another tab. This is your first and only warning. If you switch tabs again, you will be permanently blocked and your test will be cancelled. Your test is now restarting with new questions. Please be careful!";
 
-const VOICE_BLOCK_URDU = "آپ کو مستقل بلاک کر دیا گیا ہے کیونکہ آپ نے دوبارہ ٹیب تبدیل کی۔ آپ کا ٹیسٹ رد کر دیا گیا ہے۔";
-const VOICE_BLOCK_ROMAN = "Aap ko mustaqil block ker diya gaya hai kyunke aap ne dobara tab change ki. Aap ka test rad ker diya gaya hai.";
+const VOICE_BLOCK = "You have been permanently blocked because you switched tabs again. Your test has been cancelled. You can no longer take any test from this device.";
 
 /* ================================================================
    INIT / ANTI-CHEAT BOOT
    ================================================================ */
 window.addEventListener('load', function(){
-  // Owner reset via URL
   if (location.search.includes('reset=ita') || location.search.includes('reset=ita_reset')) {
     localStorage.removeItem(KEY_BLOCKED);
     localStorage.removeItem(KEY_PROGRESS);
@@ -409,33 +396,29 @@ window.addEventListener('load', function(){
     console.log('✅ Owner reset done.');
   }
 
-  // Blocked check
   if (localStorage.getItem(KEY_BLOCKED) === 'true') {
     show('blocked-screen');
     document.getElementById('blockReason').textContent =
       'You are permanently blocked on this device due to a previous cheating attempt.';
-    speakUrdu(VOICE_BLOCK_URDU, VOICE_BLOCK_ROMAN);
+    speak(VOICE_BLOCK);
     return;
   }
 
-  // Active test check → block (refresh / new tab / close-reopen)
   const prog = localStorage.getItem(KEY_PROGRESS);
   if (prog) {
     blockUser('You refreshed, closed the tab, or opened a new tab while a test was in progress.');
     return;
   }
 
-  // Clear stale violations only on fresh load
   localStorage.removeItem(KEY_VIOLATIONS);
-
   show('splash');
 });
 
 /* ================================================================
-   ENTER PORTAL → speak rules
+   ENTER PORTAL
    ================================================================ */
 function enterPortal(){
-  speakUrdu(VOICE_RULES_URDU, VOICE_RULES_ROMAN);
+  speak(VOICE_RULES);
   setTimeout(() => show('landing'), 700);
 }
 
@@ -599,12 +582,10 @@ function attachAntiCheat(){
 }
 
 function onVisibilityChange(){
-  // Warning screen: leaving it = 2nd violation = BLOCK
   if (inWarningState && document.hidden) {
     blockUser('You left the warning screen. This is your second violation.');
     return;
   }
-  // Active test: leaving = violation
   if (isTestActive && !testFinished && document.hidden) {
     triggerViolation();
   }
@@ -614,7 +595,6 @@ function onBlurCheck(){
   if (!isTestActive || testFinished) return;
   setTimeout(() => {
     if (!document.hasFocus() && isTestActive && !testFinished) {
-      // Blur while tab still visible → likely alt-tab to another window / devtools
       if (!document.hidden) triggerViolation();
     }
   }, 400);
@@ -640,7 +620,7 @@ function showWarningAndPause(){
   isTestActive = false;
   inWarningState = true;
   show('warning-screen');
-  speakUrdu(VOICE_WARN_URDU, VOICE_WARN_ROMAN);
+  speak(VOICE_WARN);
 }
 
 function restartCurrentTest(){
@@ -677,9 +657,8 @@ function blockUser(reason){
 
   show('blocked-screen');
   if (reason) document.getElementById('blockReason').textContent = reason;
-  speakUrdu(VOICE_BLOCK_URDU, VOICE_BLOCK_ROMAN);
+  speak(VOICE_BLOCK);
 
-  // Cancel any running speech after block voice
   try { speechSynthesis.cancel(); } catch(e){}
   setTimeout(()=>{
     try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch(e){}
@@ -706,7 +685,6 @@ function submitTest(){
   };
   const token = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 
-  // Clear test state safely (test is done legitimately)
   testFinished = true;
   isTestActive = false;
   inWarningState = false;
