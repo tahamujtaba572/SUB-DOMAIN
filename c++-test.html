@@ -58,7 +58,6 @@ textarea:focus{border-color:#fbbf24}
 .error{color:#f87171;font-size:.9rem;margin-top:10px;padding:12px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:10px}
 .success-icon{font-size:3.5rem;margin-bottom:12px;display:block}
 
-/* RULES */
 .rules-box{background:rgba(251,191,36,.08);border:2px solid rgba(251,191,36,.35);border-radius:18px;padding:22px;margin:24px 0;text-align:left}
 .rules-box h3{color:#fbbf24;margin-bottom:14px;font-size:1.05rem;text-align:center}
 .rules-box ul{list-style:none}
@@ -66,7 +65,6 @@ textarea:focus{border-color:#fbbf24}
 .rules-box li:last-child{border-bottom:none}
 .rules-box li::before{content:'⚠️ ';margin-right:6px}
 
-/* WARNING */
 .warn-big{font-size:6rem;text-align:center;margin-bottom:10px;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
 .warn-title{font-size:2.8rem;color:#fbbf24;text-align:center;margin-bottom:20px;font-weight:800;letter-spacing:1px}
@@ -74,7 +72,6 @@ textarea:focus{border-color:#fbbf24}
 .warn-card p{color:#fde68a;font-size:1.05rem;line-height:1.7;margin-bottom:12px}
 .warn-card strong{color:#f87171;font-weight:800}
 
-/* BLOCKED */
 .block-big{font-size:6rem;text-align:center;margin-bottom:10px;animation:shake 0.8s infinite}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
 .block-title{font-size:3rem;color:#f87171;text-align:center;margin-bottom:20px;font-weight:900;letter-spacing:2px}
@@ -82,15 +79,24 @@ textarea:focus{border-color:#fbbf24}
 .block-card p{color:#fca5a5;font-size:1.1rem;line-height:1.8;margin-bottom:12px}
 .lock-note{color:#71717a;font-size:.8rem;margin-top:24px;text-align:center}
 
-/* VOICE */
 .voice-indicator{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.3);border-radius:20px;font-size:.85rem;color:#22d3ee;margin-top:16px}
 .voice-dot{width:10px;height:10px;background:#22d3ee;border-radius:50%;animation:pulse 1s infinite}
+
+/* CODING SECTION */
+.coding-card{border:1.5px solid rgba(34,211,238,.35);background:rgba(34,211,238,.06)}
+.coding-card h4 span{color:#22d3ee}
+.task-desc{color:#d4d4d8;font-size:.95rem;line-height:1.7;margin-bottom:14px}
+.code-area{width:100%;min-height:160px;padding:16px;background:rgba(0,0,0,.45);border:1.5px solid rgba(34,211,238,.3);border-radius:14px;color:#a5f3fc;font-family:'Courier New',monospace;font-size:.9rem;line-height:1.6;resize:vertical;outline:none;tab-size:4}
+.code-area:focus{border-color:#22d3ee;box-shadow:0 0 0 4px rgba(34,211,238,.12)}
+.code-b64-label{font-size:.8rem;color:#22d3ee;margin-top:14px;font-weight:600}
+.code-b64{margin-top:8px;padding:12px;background:rgba(0,0,0,.4);border:1px dashed rgba(34,211,238,.35);border-radius:10px;color:#67e8f9;font-family:'Courier New',monospace;font-size:.75rem;word-break:break-all;max-height:80px;overflow:auto}
+.coding-intro{border:2px solid rgba(34,211,238,.5);background:rgba(34,211,238,.1);text-align:center}
+.coding-intro h4{color:#22d3ee;font-size:1.2rem;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- SPLASH / ENTER -->
   <div id="splash" class="screen active">
     <h1>C++ Test Portal</h1>
     <p class="subtitle">Practice • Learn • Excel</p>
@@ -114,7 +120,6 @@ textarea:focus{border-color:#fbbf24}
     </div>
   </div>
 
-  <!-- LANDING -->
   <div id="landing" class="screen">
     <h1>C++ Test Portal</h1>
     <p class="subtitle">Practice • Learn • Excel</p>
@@ -141,7 +146,6 @@ textarea:focus{border-color:#fbbf24}
     </div>
   </div>
 
-  <!-- ACADEMY LOGIN -->
   <div id="academy-login" class="screen">
     <div class="header">
       <h2>🎓 Academy Login</h2>
@@ -159,7 +163,6 @@ textarea:focus{border-color:#fbbf24}
     <div id="loginError"></div>
   </div>
 
-  <!-- TEST SCREEN -->
   <div id="test-screen" class="screen">
     <div class="header">
       <h2 id="testTitle">Test</h2>
@@ -169,7 +172,6 @@ textarea:focus{border-color:#fbbf24}
     <button class="btn btn-primary" onclick="submitTest()">Submit Test ✓</button>
   </div>
 
-  <!-- RESULT SCREEN -->
   <div id="result" class="screen">
     <div class="result-card">
       <span class="success-icon">🏆</span>
@@ -181,11 +183,18 @@ textarea:focus{border-color:#fbbf24}
       <textarea id="tokenField" readonly></textarea>
       <div class="warn">⚠ Do not share this token with anyone. Copy and save it.</div>
       <button class="btn btn-primary" onclick="copyToken()" style="margin-top:16px">📋 Copy Token</button>
-      <button class="btn btn-secondary" onclick="backHome()">🏠 Back to Home</button>
     </div>
+
+    <div class="token-box" id="codeTokenBox" style="display:none">
+      <label>💻 YOUR 5 PROGRAMS (Base64 Encoded)</label>
+      <textarea id="codeB64Field" readonly style="min-height:180px"></textarea>
+      <div class="warn">⚠ These are the 5 C++ programs you wrote, converted to Base64.</div>
+      <button class="btn btn-primary" onclick="copyCodeToken()" style="margin-top:16px">📋 Copy Program Token</button>
+    </div>
+
+    <button class="btn btn-secondary" onclick="backHome()">🏠 Back to Home</button>
   </div>
 
-  <!-- WARNING SCREEN -->
   <div id="warning-screen" class="screen">
     <div class="warn-big">⚠️</div>
     <h1 class="warn-title">WARNING!</h1>
@@ -198,7 +207,6 @@ textarea:focus{border-color:#fbbf24}
     <button class="btn btn-primary" onclick="restartCurrentTest()">✅ I Understand — Restart Test</button>
   </div>
 
-  <!-- BLOCKED SCREEN -->
   <div id="blocked-screen" class="screen">
     <div class="block-big">🚫</div>
     <h1 class="block-title">YOU ARE BLOCKED</h1>
@@ -321,6 +329,76 @@ const SETS = {
 };
 
 /* ================================================================
+   CODING SETS — 9 sets, 5 programs each (no hints)
+   Roll 1 → random set 1-9 | Roll 2 → set 1 | Roll 3 → set 2 | ... | Roll 10 → set 9
+   ================================================================ */
+const CODING_SETS = {
+  1: [
+    {title:"Seconds to HH:MM:SS + Day Percentage", desc:"Write a program that reads total seconds (integer) and converts to HH:MM:SS format. Then typecast total seconds to float and calculate the percentage of a 24-hour day it represents. Display percentage with 2 decimal places."},
+    {title:"Character Type by ASCII", desc:"Write a program that reads a single character. Using if-else and typecasting the character to its integer ASCII value, determine if it is an uppercase letter, a lowercase letter, a digit, or a special symbol."},
+    {title:"Currency Converter", desc:"Write a program that reads amount in PKR and target currency (U=USD, S=SAR, E=EUR). Using if-else-if, calculate converted amount (1 USD=280 PKR, 1 SAR=75 PKR, 1 EUR=300 PKR). Typecast result to ensure decimal precision."},
+    {title:"Triangle Type + Right-Angle Check", desc:"Write a program that reads three integer side lengths. First check if they form a valid triangle. If valid, use nested if-else to determine Equilateral, Isosceles, or Scalene. Also check if it is right-angled using Pythagorean theorem."},
+    {title:"Grade Remarks (Switch Fall-through)", desc:"Write a program that reads integer grade (0-4). Using switch WITHOUT break (intentional fall-through): 4 prints Excellent, 3 prints Good, 2 prints Average, 1 prints Poor, 0 prints Fail. For grade 3, output should be Good, Average, Poor, Fail."}
+  ],
+  2: [
+    {title:"Int/Double Division Comparison", desc:"Write a program that takes an integer and a double as input. Perform division storing result in an int (no typecast), then perform division with explicit typecast to double. Display both results and explain the difference."},
+    {title:"Leap Year (Nested If)", desc:"Write a program that reads a year. First check if it is a century year (ending in 00) using if-else. If century, use nested if to check if divisible by 400. If not century, check if divisible by 4. Print leap year status."},
+    {title:"Library Fine System", desc:"Write a program for library fine. Days late: 0 = no fine; 1-5 = Rs.5/day; 6-10 = Rs.10/day; >10 = Rs.20/day. If total fine exceeds Rs.100, add 15% service charge. Display final fine."},
+    {title:"ATM Withdrawal (Multiples of 500)", desc:"Write a program for ATM withdrawal. Using nested if: first check if amount is a multiple of 500. If yes, check if amount <= balance (balance = Rs.10000). If both conditions met, dispense cash and show new balance. Otherwise print appropriate error message."},
+    {title:"Switch Calculator with Typecast", desc:"Write a program that takes an operator (+, -, *, /) and two integers. Use switch to perform the operation. For division, typecast integers to double for decimal result. Print the result."}
+  ],
+  3: [
+    {title:"Character / ASCII / Typecast Demo", desc:"Write a program that reads a character, prints its ASCII value, then typecasts ASCII back to a character. Also take a float input, typecast to int then to char, and print all three values."},
+    {title:"Positive/Negative/Zero + Even/Odd + Multiple of 4", desc:"Write a program that reads an integer. Check if positive, negative, or zero. If positive, use nested if-else to check even or odd. If even, further check if it is a multiple of 4."},
+    {title:"Simple Calculator (if-else-if)", desc:"Write a program that reads an operator (+, -, *, /). If valid, read two numbers. Use if-else-if to validate operator. If operator is /, check for division by zero before performing operation. Show result."},
+    {title:"Grade with Attendance (Nested If)", desc:"Write a program that reads marks (0-100) and attendance (0-100). First check if attendance is at least 75%. If yes, use nested if-else for grade: 90+=A+, 80-89=A, 70-79=B, 60-69=C, 50-59=D, below 50=Fail. If attendance < 75%, print Detained."},
+    {title:"Float to Int Switch 0-5", desc:"Write a program that reads a float, typecasts to int, then uses switch to print message: 0=Zero, 1=One, ..., 5=Five. For values greater than 5 or less than 0, print Out of Range."}
+  ],
+  4: [
+    {title:"Simple Interest with Typecasting", desc:"Write a program that calculates simple interest using SI = (P*R*T)/100. Take P (principal) and T (time) as integers, R (rate) as float. Ensure final result is decimal using explicit typecasting on the expression if necessary."},
+    {title:"Vowel Check (Upper & Lower)", desc:"Write a program that takes a single character. Using if-else and typecasting to int, determine if it is a vowel (both uppercase and lowercase). Use logical OR to check both cases."},
+    {title:"Electricity Bill Calculator", desc:"Write an electricity bill calculator. Units 0-100 = Rs.10/unit; 101-200 = Rs.15/unit; 201-300 = Rs.20/unit; above 300 = Rs.25/unit. If bill exceeds Rs.5000, apply 5% surcharge. Display final bill."},
+    {title:"Largest of Three (Nested If, No &&)", desc:"Write a program that reads three numbers and finds the largest using ONLY nested if-else (do not use logical AND). Example: if a > b, then if a > c a is largest else c is largest; otherwise compare b and c."},
+    {title:"Days in Month (Switch + Nested If)", desc:"Write a program that reads a month number (1-12) and a year. Use switch for days in month. For February (month 2), use nested if-else inside the case to check leap year (divisible by 4, if century then by 400): print 29 or 28."}
+  ],
+  5: [
+    {title:"Celsius to Fahrenheit (Typecasting)", desc:"Write a program that reads a double Celsius value. Convert to Fahrenheit using F=(C*9/5)+32. Ensure 9/5 is floating-point division via typecasting. Display with 1 decimal place."},
+    {title:"Three-Digit + Digit Sum Even/Odd", desc:"Write a program that reads an integer. Check if it is a three-digit number. If yes, use nested if to check if the sum of its digits is even or odd."},
+    {title:"Scholarship Eligibility", desc:"Write a program that reads marks and family income. Marks>=90 and Income<=30000 = Full Scholarship; Marks>=80 and Income<=50000 = Partial Scholarship; Marks>=70 = Merit Award; Otherwise = No Scholarship. Display message."},
+    {title:"Login System (Nested If)", desc:"Write a login system with correct username=admin and correct password=PU@123. Read both. First use if to check username; if matches, use nested if for password. Print Login Successful, Wrong Password, or Invalid Username."},
+    {title:"Unit Conversion Menu (Switch)", desc:"Write a menu-driven program: 1=Km to Miles, 2=Celsius to Fahrenheit, 3=Kg to Pounds. Read choice and value. Use switch. Use explicit typecasting to ensure decimal results."}
+  ],
+  6: [
+    {title:"N/2 vs N/2.0 + Modulo", desc:"Write a program that reads integer N. Print N/2 and N/2.0. Use explicit typecasting to show difference between integer division and floating-point division. Also print remainder using modulo operator."},
+    {title:"Grade to GPA", desc:"Write a program that reads a character grade (A, B, C, D, F). Use if-else to print grade point (A=4.0, B=3.0, C=2.0, D=1.0, F=0.0). Typecast char to int for ASCII comparison or use direct comparison."},
+    {title:"Parking Violation Fine", desc:"Write a parking fine calculator. Hours over limit: 1-2 = Rs.200; 3-5 = Rs.500; more than 5 = Rs.1000. If more than 10 hours over limit, add Rs.500 penalty. Display total fine."},
+    {title:"Three Subjects Pass + Division", desc:"Write a program that reads scores of 3 subjects. Pass requires at least 40 in each. First check if all passed using nested if. If passed, calculate average and determine division: Distinction>=80%, First>=60%, Second>=50%, Third>=40%. Otherwise print Fail."},
+    {title:"Cumulative Sum by Fall-through", desc:"Write a program that reads integer code (0-3). Use switch WITHOUT break (intentional fall-through) to accumulate sum: 0=0, 1=0+1=1, 2=0+1+2=3, 3=0+1+2+3=6. Typecast final to float, print with 1 decimal place."}
+  ],
+  7: [
+    {title:"Extract Integer & Fractional Part", desc:"Write a program that reads a float. Extract integer part using (int)num typecast. Calculate fractional part = num - integer part. Display both parts."},
+    {title:"Alphabet + Vowel/Consonant (Nested)", desc:"Write a program that reads a character. Using ASCII range (65-90 or 97-122), check if it is an alphabet. If yes, use nested if to check vowel or consonant. Otherwise print Not an Alphabet."},
+    {title:"Mobile Bill Calculator", desc:"Write a mobile bill calculator. Base plan costs Rs.500 and includes 100 minutes. Each additional minute costs Rs.2. If total bill exceeds Rs.1000, apply 10% tax. Read minutes used and display final bill."},
+    {title:"Character Type by ASCII Range", desc:"Write a program that reads a character. Check ASCII value: 48-57 = Digit; 65-90 = Uppercase; 97-122 = Lowercase; otherwise Special Character. Use nested if."},
+    {title:"Geometry Calculator (Switch + Nested If)", desc:"Write a menu program: 1=Circle Area (π*r*r), 2=Rectangle Area (l*w), 3=Triangle Area (0.5*b*h). Use switch. For circle, use nested if to check radius is positive before calculating. Typecast area to double."}
+  ],
+  8: [
+    {title:"Double → Int → Char Typecast", desc:"Write a program that reads a double. Typecast to int, then to char. Print all three values. Explain what happens to decimal part and what ASCII character is produced."},
+    {title:"FizzBuzz", desc:"Write a program that reads an integer. If multiple of both 3 and 5 = FizzBuzz. If multiple of only 3 = Fizz. Only 5 = Buzz. Otherwise print the number itself."},
+    {title:"BMI Calculator", desc:"Write a program that reads weight (kg) and height (m) as floats. BMI = weight/(height*height). Use if-else-if: <18.5 Underweight, 18.5-24.9 Normal, 25-29.9 Overweight, >=30 Obese. Ensure height is not zero."},
+    {title:"Movie Ticket Pricing (Nested If)", desc:"Base ticket price is Rs.500. If student, apply 20% discount. If senior citizen (age>=60), apply 30% discount. Use nested if to apply discounts correctly. Display final price."},
+    {title:"Float to Int → Day of Week (Switch)", desc:"Write a program that reads a float, typecasts to int, then uses switch to print day of week for 1-7. For any integer outside this range, print Invalid Day."}
+  ],
+  9: [
+    {title:"Days to Years/Months/Days + Float Years", desc:"Write a program that reads total days (integer). Convert to years/months/days (1 year=365, 1 month=30) using integer division and modulo. Then typecast total days to float and calculate exact years (with fractions) to demonstrate difference."},
+    {title:"Punctuation Check", desc:"Write a program that reads a character. Check if it is a punctuation mark (!, comma, dot, semicolon, question mark). If yes, print Punctuation. Otherwise Not a Punctuation."},
+    {title:"Sales Commission with Tax", desc:"Write a sales commission calculator. Sales<10000 = 5%; 10000-49999 = 10%; 50000-99999 = 15%; >=100000 = 20%. If commission exceeds Rs.20000, deduct 10% tax from commission. Display final commission."},
+    {title:"Vending Machine (Nested If)", desc:"Simple vending machine accepts coins 1, 5, 10 rupees. After insertion, check if total is sufficient for product costing Rs.15. Use nested if: exactly 15, greater than 15 (calculate change), or less than 15 (add more). Simulate a single transaction."},
+    {title:"Cumulative Bonus (Switch Fall-through)", desc:"Write a program that reads integer level (1-3). Using switch WITHOUT break: Level 1=+10, Level 2=+20, Level 3=+30. So level 2 gives 30 points, level 3 gives 60 points. Typecast final to float, print with 2 decimal places."}
+  ]
+};
+
+/* ================================================================
    STATE
    ================================================================ */
 let currentQuestions = [];
@@ -328,6 +406,7 @@ let currentAnswers = [];
 let currentRoll = null;
 let currentType = null;
 let currentSetNum = null;
+let currentCodeSetNum = null;
 let currentRollNum = null;
 let testFinished = false;
 let isTestActive = false;
@@ -340,91 +419,57 @@ const KEY_PROGRESS  = 'ita_test_in_progress';
 const KEY_VIOLATIONS= 'ita_violations';
 
 /* ================================================================
-   VOICE — English TTS
+   VOICE
    ================================================================ */
 let voicesReady = false;
-function loadVoices(){
-  try { if (speechSynthesis.getVoices().length > 0) voicesReady = true; } catch(e){}
-}
+function loadVoices(){ try { if (speechSynthesis.getVoices().length > 0) voicesReady = true; } catch(e){} }
 try { speechSynthesis.onvoiceschanged = loadVoices; } catch(e){}
-loadVoices();
-setTimeout(loadVoices, 400);
-setTimeout(loadVoices, 1200);
+loadVoices(); setTimeout(loadVoices, 400); setTimeout(loadVoices, 1200);
 
 function speak(text, retries){
   retries = retries || 0;
   try {
-    if (!voicesReady && retries < 12) {
-      loadVoices();
-      setTimeout(() => speak(text, retries+1), 200);
-      return;
-    }
+    if (!voicesReady && retries < 12) { loadVoices(); setTimeout(() => speak(text, retries+1), 200); return; }
     speechSynthesis.cancel();
     const voices = speechSynthesis.getVoices() || [];
     const englishVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('en'));
     const u = new SpeechSynthesisUtterance();
-    u.text = text;
-    u.lang = 'en-US';
-    u.rate = 0.92;
-    u.pitch = 1.0;
-    u.volume = 1;
+    u.text = text; u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1.0; u.volume = 1;
     if (englishVoice) u.voice = englishVoice;
     const vs = document.getElementById('voiceStatus');
     if (vs) vs.style.display = 'inline-flex';
     u.onend = () => { if (vs) vs.style.display = 'none'; };
     u.onerror = () => { if (vs) vs.style.display = 'none'; };
     speechSynthesis.speak(u);
-  } catch(e) {
-    console.warn('Voice error', e);
-  }
+  } catch(e) { console.warn('Voice error', e); }
 }
 
 const VOICE_RULES = "Test rules. Once you enter a test, you cannot leave until the test is finished. If you switch tabs or try to cheat, you will receive a first warning and your test will restart with new questions. If you switch tabs again, you will be permanently blocked and your test will be cancelled. Please be careful. Good luck!";
-
 const VOICE_WARN = "Warning! You switched to another tab. This is your first and only warning. If you switch tabs again, you will be permanently blocked and your test will be cancelled. Your test is now restarting with new questions. Please be careful!";
-
 const VOICE_BLOCK = "You have been permanently blocked because you switched tabs again. Your test has been cancelled. You can no longer take any test from this device.";
 
 /* ================================================================
-   INIT / ANTI-CHEAT BOOT
+   INIT
    ================================================================ */
 window.addEventListener('load', function(){
   if (location.search.includes('reset=ita') || location.search.includes('reset=ita_reset')) {
-    localStorage.removeItem(KEY_BLOCKED);
-    localStorage.removeItem(KEY_PROGRESS);
-    localStorage.removeItem(KEY_VIOLATIONS);
+    localStorage.removeItem(KEY_BLOCKED); localStorage.removeItem(KEY_PROGRESS); localStorage.removeItem(KEY_VIOLATIONS);
     console.log('✅ Owner reset done.');
   }
-
   if (localStorage.getItem(KEY_BLOCKED) === 'true') {
     show('blocked-screen');
-    document.getElementById('blockReason').textContent =
-      'You are permanently blocked on this device due to a previous cheating attempt.';
+    document.getElementById('blockReason').textContent = 'You are permanently blocked on this device due to a previous cheating attempt.';
     speak(VOICE_BLOCK);
     return;
   }
-
   const prog = localStorage.getItem(KEY_PROGRESS);
-  if (prog) {
-    blockUser('You refreshed, closed the tab, or opened a new tab while a test was in progress.');
-    return;
-  }
-
+  if (prog) { blockUser('You refreshed, closed the tab, or opened a new tab while a test was in progress.'); return; }
   localStorage.removeItem(KEY_VIOLATIONS);
   show('splash');
 });
 
-/* ================================================================
-   ENTER PORTAL
-   ================================================================ */
-function enterPortal(){
-  speak(VOICE_RULES);
-  setTimeout(() => show('landing'), 700);
-}
+function enterPortal(){ speak(VOICE_RULES); setTimeout(() => show('landing'), 700); }
 
-/* ================================================================
-   NAVIGATION
-   ================================================================ */
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -437,25 +482,18 @@ function backHome(){
   document.getElementById('loginError').innerHTML='';
   document.getElementById('rollInput').value='';
   document.getElementById('passInput').value='';
+  document.getElementById('codeTokenBox').style.display = 'none';
+  document.getElementById('codeB64Field').value = '';
   currentQuestions=[]; currentAnswers=[];
   currentRoll=null; currentType=null;
-  currentSetNum=null; currentRollNum=null;
+  currentSetNum=null; currentCodeSetNum=null; currentRollNum=null;
   testFinished=true; isTestActive=false; inWarningState=false;
 }
 
-/* ================================================================
-   LOCAL TEST
-   ================================================================ */
 function goLocal(){
   if (localStorage.getItem(KEY_BLOCKED)==='true') { show('blocked-screen'); return; }
-  if (localStorage.getItem(KEY_PROGRESS)) {
-    blockUser('Another test is already in progress. Multiple tabs detected.');
-    return;
-  }
-  currentType = 'local';
-  currentRoll = 'LOCAL';
-  currentRollNum = null;
-  currentSetNum = null;
+  if (localStorage.getItem(KEY_PROGRESS)) { blockUser('Another test is already in progress. Multiple tabs detected.'); return; }
+  currentType = 'local'; currentRoll = 'LOCAL'; currentRollNum = null; currentSetNum = null; currentCodeSetNum = null;
   startTestSession();
 }
 
@@ -463,28 +501,18 @@ function startTestSession(){
   const shuffled = [...Q.keys()].sort(()=>Math.random()-0.5).slice(0,10);
   currentQuestions = shuffled.map(i=>({q:Q[i][0],opts:Q[i][1],correct:Q[i][2]}));
   currentAnswers = new Array(10).fill(-1);
-  testFinished = false;
-  isTestActive = true;
-  inWarningState = false;
+  testFinished = false; isTestActive = true; inWarningState = false;
   localStorage.setItem(KEY_PROGRESS, Date.now().toString());
-  document.getElementById('testTitle').textContent = currentType==='local'
-    ? '⚡ Local Test'
-    : `🎓 Academy Test — Roll #${currentRoll}`;
+  document.getElementById('testTitle').textContent = '⚡ Local Test';
   document.getElementById('testBadge').textContent = '0/10';
   renderQuestions();
   show('test-screen');
   attachAntiCheat();
 }
 
-/* ================================================================
-   ACADEMY TEST
-   ================================================================ */
 function goAcademy(){
   if (localStorage.getItem(KEY_BLOCKED)==='true') { show('blocked-screen'); return; }
-  if (localStorage.getItem(KEY_PROGRESS)) {
-    blockUser('Another test is already in progress. Multiple tabs detected.');
-    return;
-  }
+  if (localStorage.getItem(KEY_PROGRESS)) { blockUser('Another test is already in progress. Multiple tabs detected.'); return; }
   show('academy-login');
 }
 
@@ -503,14 +531,21 @@ function startAcademy(){
     return;
   }
 
-  let setNum;
-  if(roll === 1){ setNum = Math.floor(Math.random()*9)+1; }
-  else { setNum = roll - 1; }
+  // Roll 1 → random set; Roll 2 → set 1; Roll 3 → set 2; ... Roll 10 → set 9
+  let setNum, codeSetNum;
+  if (roll === 1) {
+    setNum     = Math.floor(Math.random()*9)+1;
+    codeSetNum = Math.floor(Math.random()*9)+1;
+  } else {
+    setNum     = roll - 1;
+    codeSetNum = roll - 1;
+  }
 
   currentType = 'academy';
   currentRoll = roll;
   currentRollNum = roll;
   currentSetNum = setNum;
+  currentCodeSetNum = codeSetNum;
   loadAcademyQuestions();
 }
 
@@ -518,9 +553,7 @@ function loadAcademyQuestions(){
   const indexes = SETS[currentSetNum];
   currentQuestions = indexes.map(i=>({q:Q[i][0],opts:Q[i][1],correct:Q[i][2]}));
   currentAnswers = new Array(10).fill(-1);
-  testFinished = false;
-  isTestActive = true;
-  inWarningState = false;
+  testFinished = false; isTestActive = true; inWarningState = false;
   localStorage.setItem(KEY_PROGRESS, Date.now().toString());
   document.getElementById('testTitle').textContent = `🎓 Academy Test — Roll #${currentRoll}`;
   document.getElementById('testBadge').textContent = '0/10';
@@ -534,7 +567,8 @@ function loadAcademyQuestions(){
    ================================================================ */
 function renderQuestions(){
   const c = document.getElementById('questionsContainer');
-  c.innerHTML = currentQuestions.map((qq,idx)=>`
+
+  let html = currentQuestions.map((qq,idx)=>`
     <div class="question">
       <h4><span>Q${idx+1}.</span>${escapeHtml(qq.q)}</h4>
       ${qq.opts.map((opt,oi)=>`
@@ -545,10 +579,40 @@ function renderQuestions(){
       `).join('')}
     </div>
   `).join('');
+
+  /* ---- CODING SECTION (Academy only): 5 tasks ---- */
+  if (currentType === 'academy' && CODING_SETS[currentCodeSetNum]) {
+    const tasks = CODING_SETS[currentCodeSetNum];
+    html += `
+      <div class="question coding-intro">
+        <h4>💻 Coding Section — Write 5 C++ Programs</h4>
+        <p style="color:#a5f3fc;font-size:.92rem;line-height:1.6">
+          Neeche diye gaye <b>5 programs</b> ko alag-alag code areas mein likhein. Har program ka live Base64 neeche dikhega.
+        </p>
+      </div>
+    `;
+    tasks.forEach((task, i) => {
+      html += `
+        <div class="question coding-card">
+          <h4><span>💻 Program ${i+1}:</span>${escapeHtml(task.title)}</h4>
+          <p class="task-desc">${escapeHtml(task.desc)}</p>
+          <textarea id="codeInput${i}" class="code-area" spellcheck="false"
+            placeholder="// Program ${i+1}: ${escapeHtml(task.title)}\n#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    // your code here\n    return 0;\n}"
+            oninput="updateCodePreview(${i})"></textarea>
+          <div class="code-b64-label">🔐 Live Base64 (Program ${i+1}):</div>
+          <div class="code-b64" id="codeB64Preview${i}">(Base64 preview will appear here...)</div>
+        </div>
+      `;
+    });
+  }
+
+  c.innerHTML = html;
 }
+
 function escapeHtml(t){
   return String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
+
 function selectOpt(q,o){
   currentAnswers[q] = o;
   document.querySelectorAll(`[data-q="${q}"]`).forEach(el=>el.classList.remove('selected'));
@@ -558,37 +622,45 @@ function selectOpt(q,o){
 }
 
 /* ================================================================
+   CODING HELPERS
+   ================================================================ */
+function updateCodePreview(i){
+  const ta   = document.getElementById('codeInput'+i);
+  const prev = document.getElementById('codeB64Preview'+i);
+  if (!ta || !prev) return;
+  const code = ta.value;
+  if (!code.trim()) { prev.textContent = '(Base64 preview will appear here...)'; return; }
+  try { prev.textContent = btoa(unescape(encodeURIComponent(code))); }
+  catch(e) { prev.textContent = '⚠ Could not encode this text.'; }
+}
+
+function copyCodeToken(){
+  const el = document.getElementById('codeB64Field');
+  if (!el || !el.value) return;
+  el.select(); el.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(el.value).then(()=>{ alert('✅ Program token copied!'); })
+    .catch(()=>{ document.execCommand('copy'); alert('✅ Program token copied!'); });
+}
+
+/* ================================================================
    ANTI-CHEAT
    ================================================================ */
 function attachAntiCheat(){
   if (listenersAttached) return;
   listenersAttached = true;
-
   document.addEventListener('visibilitychange', onVisibilityChange);
   window.addEventListener('blur', onBlurCheck);
-
   window.addEventListener('beforeunload', (e) => {
-    if (isTestActive && !testFinished) {
-      e.preventDefault();
-      e.returnValue = '';
-    }
+    if (isTestActive && !testFinished) { e.preventDefault(); e.returnValue = ''; }
   });
-
   window.addEventListener('popstate', () => {
-    if (isTestActive && !testFinished) {
-      history.pushState(null, '', location.href);
-    }
+    if (isTestActive && !testFinished) { history.pushState(null, '', location.href); }
   });
 }
 
 function onVisibilityChange(){
-  if (inWarningState && document.hidden) {
-    blockUser('You left the warning screen. This is your second violation.');
-    return;
-  }
-  if (isTestActive && !testFinished && document.hidden) {
-    triggerViolation();
-  }
+  if (inWarningState && document.hidden) { blockUser('You left the warning screen. This is your second violation.'); return; }
+  if (isTestActive && !testFinished && document.hidden) { triggerViolation(); }
 }
 
 function onBlurCheck(){
@@ -604,29 +676,19 @@ function triggerViolation(){
   if (violationCooldown) return;
   violationCooldown = true;
   setTimeout(()=> violationCooldown = false, 4000);
-
   const violations = parseInt(localStorage.getItem(KEY_VIOLATIONS) || '0') + 1;
   localStorage.setItem(KEY_VIOLATIONS, violations.toString());
-
-  if (violations >= 2) {
-    blockUser('Second violation detected. You switched tabs during the test.');
-  } else {
-    showWarningAndPause();
-  }
+  if (violations >= 2) { blockUser('Second violation detected. You switched tabs during the test.'); }
+  else { showWarningAndPause(); }
 }
 
 function showWarningAndPause(){
-  testFinished = true;
-  isTestActive = false;
-  inWarningState = true;
-  show('warning-screen');
-  speak(VOICE_WARN);
+  testFinished = true; isTestActive = false; inWarningState = true;
+  show('warning-screen'); speak(VOICE_WARN);
 }
 
 function restartCurrentTest(){
-  inWarningState = false;
-  testFinished = false;
-  isTestActive = true;
+  inWarningState = false; testFinished = false; isTestActive = true;
   currentAnswers = new Array(10).fill(-1);
   localStorage.setItem(KEY_PROGRESS, Date.now().toString());
 
@@ -634,9 +696,9 @@ function restartCurrentTest(){
     const shuffled = [...Q.keys()].sort(()=>Math.random()-0.5).slice(0,10);
     currentQuestions = shuffled.map(i=>({q:Q[i][0],opts:Q[i][1],correct:Q[i][2]}));
   } else {
-    if (currentRoll === 1) {
-      currentSetNum = Math.floor(Math.random()*9)+1;
-    }
+    // Restart par kisi bhi roll ko random set milega (MCQ + Coding dono)
+    currentSetNum     = Math.floor(Math.random()*9)+1;
+    currentCodeSetNum = Math.floor(Math.random()*9)+1;
     const indexes = SETS[currentSetNum];
     currentQuestions = indexes.map(i=>({q:Q[i][0],opts:Q[i][1],correct:Q[i][2]}));
   }
@@ -648,21 +710,14 @@ function restartCurrentTest(){
 }
 
 function blockUser(reason){
-  testFinished = true;
-  isTestActive = false;
-  inWarningState = false;
+  testFinished = true; isTestActive = false; inWarningState = false;
   localStorage.setItem(KEY_BLOCKED, 'true');
-  localStorage.removeItem(KEY_PROGRESS);
-  localStorage.removeItem(KEY_VIOLATIONS);
-
+  localStorage.removeItem(KEY_PROGRESS); localStorage.removeItem(KEY_VIOLATIONS);
   show('blocked-screen');
   if (reason) document.getElementById('blockReason').textContent = reason;
   speak(VOICE_BLOCK);
-
   try { speechSynthesis.cancel(); } catch(e){}
-  setTimeout(()=>{
-    try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch(e){}
-  }, 100);
+  setTimeout(()=>{ try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch(e){} }, 100);
 }
 
 /* ================================================================
@@ -672,6 +727,41 @@ function submitTest(){
   const unanswered = currentAnswers.filter(a=>a===-1).length;
   if(unanswered > 0 && !confirm(`${unanswered} question(s) not answered. Submit anyway?`)) return;
 
+  /* ---- Collect 5 programs (Academy only) ---- */
+  let programsData = null;
+  if (currentType === 'academy' && CODING_SETS[currentCodeSetNum]) {
+    const tasks = CODING_SETS[currentCodeSetNum];
+    programsData = [];
+    let emptyCount = 0, shortCount = 0;
+
+    for (let i = 0; i < tasks.length; i++) {
+      const ta = document.getElementById('codeInput'+i);
+      const code = ta ? ta.value.trim() : '';
+      if (!code) emptyCount++;
+      else if (code.length < 30) shortCount++;
+
+      programsData.push({
+        taskNum: i + 1,
+        taskTitle: tasks[i].title,
+        task: tasks[i].desc,
+        code: code,
+        codeB64: code ? btoa(unescape(encodeURIComponent(code))) : ''
+      });
+    }
+
+    if (emptyCount > 0) {
+      if (!confirm(`⚠ Aap ne ${emptyCount} program(s) nahi likhe. Coding compulsory hai. Submit anyway?`)) {
+        for (let i = 0; i < tasks.length; i++) {
+          const ta = document.getElementById('codeInput'+i);
+          if (ta && !ta.value.trim()) { ta.focus(); ta.scrollIntoView({behavior:'smooth',block:'center'}); break; }
+        }
+        return;
+      }
+    } else if (shortCount > 0) {
+      if (!confirm(`⚠ ${shortCount} program(s) bahut chhote hain. Submit anyway?`)) return;
+    }
+  }
+
   let correct = 0;
   currentQuestions.forEach((qq,i)=>{ if(currentAnswers[i]===qq.correct) correct++; });
 
@@ -679,25 +769,40 @@ function submitTest(){
     roll: currentRoll,
     type: currentType,
     timestamp: new Date().toISOString(),
+    codeSet: currentCodeSetNum,
+    mcqSet: currentSetNum,
+    programs: programsData,
     questions: currentQuestions.map((qq,i)=>({
       q: qq.q, options: qq.opts, correct: qq.correct, userAnswer: currentAnswers[i]
     }))
   };
   const token = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
 
-  testFinished = true;
-  isTestActive = false;
-  inWarningState = false;
-  localStorage.removeItem(KEY_PROGRESS);
-  localStorage.removeItem(KEY_VIOLATIONS);
+  testFinished = true; isTestActive = false; inWarningState = false;
+  localStorage.removeItem(KEY_PROGRESS); localStorage.removeItem(KEY_VIOLATIONS);
 
   if(currentType === 'local'){
     document.getElementById('marksDisplay').textContent = `${correct}/10`;
     document.getElementById('resultMsg').textContent = correct>=8?'Excellent! 🌟':correct>=5?'Good effort! 👍':'Keep practicing! 💪';
+    document.getElementById('codeTokenBox').style.display = 'none';
   } else {
     document.getElementById('marksDisplay').textContent = '✓';
-    document.getElementById('resultMsg').textContent = `Test submitted for Roll #${currentRoll}. Your marks are hidden — only the owner can check them.`;
+    document.getElementById('resultMsg').textContent = `Test submitted for Roll #${currentRoll}. Marks hidden — only owner can check.`;
+
+    const codeBox = document.getElementById('codeTokenBox');
+    if (programsData && programsData.length > 0) {
+      let combined = '';
+      programsData.forEach((p, idx) => {
+        combined += `=== Program ${p.taskNum}: ${p.taskTitle} ===\n`;
+        combined += (p.codeB64 || '(empty)') + '\n\n';
+      });
+      document.getElementById('codeB64Field').value = combined.trim();
+      codeBox.style.display = 'block';
+    } else {
+      codeBox.style.display = 'none';
+    }
   }
+
   document.getElementById('tokenField').value = token;
   show('result');
 }
@@ -705,9 +810,8 @@ function submitTest(){
 function copyToken(){
   const el = document.getElementById('tokenField');
   el.select(); el.setSelectionRange(0,99999);
-  navigator.clipboard.writeText(el.value).then(()=>{
-    alert('✅ Token copied to clipboard!');
-  }).catch(()=>{ document.execCommand('copy'); alert('✅ Token copied!'); });
+  navigator.clipboard.writeText(el.value).then(()=>{ alert('✅ Token copied to clipboard!'); })
+    .catch(()=>{ document.execCommand('copy'); alert('✅ Token copied!'); });
 }
 </script>
 </body>
