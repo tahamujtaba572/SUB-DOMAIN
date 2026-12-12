@@ -3,6 +3,7 @@
   "tagline": "Web Developer • Game Developer • AI Developer",
   "description": "Passionate developer crafting modern web experiences, immersive games, and intelligent AI solutions. Expert in Python, HTML, CSS, JavaScript, React, C, C++, C#, and .BAT scripting. Turning ideas into powerful, elegant digital products.",
   "links": [
+    { "label": "C++ TEST PORTAL", "url": "c++-test", "icon": "🧪" },
     { "label": "C++ Learning", "url": "bs-portal.html", "icon": "🏫" },
     { "label": "FLAPPY BIRD", "url": "flappy-bird.html", "icon": "🐦" },
     { "label": "iTAHA WEB BUILDER", "url": "iTAHA.html", "icon": "☠" },
