@@ -5,6 +5,7 @@
   "links": [
     { "label": "C++ TEST PORTAL", "url": "c++-test", "icon": "🧪" },
     { "label": "ITAHA AI BUILDER", "url": "https://ai.itaha.duckdns.org/", "icon": "🤖" },
+    { "label": "ITAHA GAME BUILDER", "url": "https://gb.itaha.duckdns.org/", "icon": "🎮" },
     { "label": "C++ Learning", "url": "bs-portal.html", "icon": "🏫" },
     { "label": "FLAPPY BIRD", "url": "flappy-bird.html", "icon": "🐦" },
     { "label": "iTAHA WEB BUILDER", "url": "iTAHA.html", "icon": "☠" },
